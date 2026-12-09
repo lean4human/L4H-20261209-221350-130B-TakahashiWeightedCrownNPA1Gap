@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-221350-130B-TakahashiWeightedCrownNPA1Gap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\geq 3$ be an integer. On the $n+2$ qubits labelled $a,b,1,\\ldots,n$, let $h_{ij}=\\frac14(I-X_iX_j-Y_iY_j-Z_iZ_j)$ be the singlet projector on qubits $i,j$, where $X,Y,Z$ are the Pauli matrices. Consider the weighted crown-graph Hamiltonian\n$$\nH=xh_{ab}+\\sum_{j=1}^{n}(h_{aj}+h_{bj}).\n$$\nWrite $\\lambda_{\\max}(H)$ for its largest eigenvalue and $\\mathrm{NPA}_1(\\mathrm{Proj})$ for the level-one projector relaxation of this weighted instance, defined below.\n\nProve that for every real $x$ satisfying\n$$\n\\frac{(n+2)^2}{4(n+1)}<x<\\frac{n+2}{3},\n$$\none has\n$$\n\\lambda_{\\max}(H)<\\mathrm{NPA}_1(\\mathrm{Proj}).\n$$",
+          "title": "Takahashi et al.’s open question on first-level SDP inexactness for weighted crown graphs",
+          "value": "The question locates the loss of exactness of the symmetry-adapted first-level SDP for a simple two-hub family. It distinguishes the boundary of SDP exactness from the physical change of ground state at $x=1+n/2$."
+        },
+        "zh": {
+          "statement": "设 $n\\geq 3$ 为整数，在标记为 $a,b,1,\\ldots,n$ 的 $n+2$ 个量子比特上，令 $h_{ij}=\\frac14(I-X_iX_j-Y_iY_j-Z_iZ_j)$ 为量子比特 $i,j$ 的单态投影算符，其中 $X,Y,Z$ 为泡利矩阵。考虑加权冠图的哈密顿量\n$$\nH=xh_{ab}+\\sum_{j=1}^{n}(h_{aj}+h_{bj}).\n$$\n记 $\\lambda_{\\max}(H)$ 为其最大特征值，$\\mathrm{NPA}_1(\\mathrm{Proj})$ 为下文定义的该加权实例的一级投影算符松弛值。\n\n证明对任意满足\n$$\n\\frac{(n+2)^2}{4(n+1)}<x<\\frac{n+2}{3}\n$$\n的实数 $x$，都有\n$$\n\\lambda_{\\max}(H)<\\mathrm{NPA}_1(\\mathrm{Proj}).\n$$",
+          "title": "Takahashi 等人的加权冠图一级半定规划非精确性问题",
+          "value": "该问题刻画了简单双枢纽图族上对称性适配的一级半定规划失去精确性的参数范围，并区分半定规划精确性边界与 $x=1+n/2$ 处物理基态的变化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jun Takahashi",
+          "Chaithanya Rayudu",
+          "Cunlu Zhou",
+          "Robbie King",
+          "Kevin Thompson",
+          "Ojas Parekh"
+        ],
+        "locator": "Appendix C.1, p. 33, Eq. (C1) and the final paragraph of the left column, immediately before p. 34. See also Eq. (C2), §IV B 1, pp. 14–15, Definition III.5 (pp. 6–7), Definition III.11 and Proposition III.12 (p. 9).",
+        "path": "README.md",
+        "prior_credit": "The six paper authors prove exactness below the lower boundary (including equality) and for x at least n, and strict inexactness in the neighboring open interval from (n+2)/3 to n. Appendix C.1 explicitly leaves the strict intermediate interval open. The fixed TrureTuring declaration D5.S3.Quantum.Optimization.WeightedCrownFirstLevelGap.result proves the strict inexactness throughout that interval using the literal singlet Hamiltonian and real level-one moment SDP.",
+        "revision": "4d8180e63040f5483b772e5964065adf7db153d6",
+        "sha256": "4f83408e9326ef7502d24cde29e2fd1b73e68bea988c2427057a85c8bafecba4"
+      },
+      "state": "preparing",
+      "target_digest": "93479af506d80c9dc9d560675ea43d77fdd2f6afc17190f6a6b30b1af1d34e05"
+    }
+  }
 }
