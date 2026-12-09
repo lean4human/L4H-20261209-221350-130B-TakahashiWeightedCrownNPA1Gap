@@ -24,6 +24,30 @@
           "value": "该问题刻画了简单双枢纽图族上对称性适配的一级半定规划失去精确性的参数范围，并区分半定规划精确性边界与 $x=1+n/2$ 处物理基态的变化。"
         }
       },
+      "review": {
+        "boundary_cases": "The source proves exactness at the lower endpoint and proves a gap on the adjacent open interval starting above the upper endpoint. The two strict premises select the intermediate interval.",
+        "correspondence": {
+          "conclusion": "The largest eigenvalue of the weighted Hamiltonian is strictly less than the first-level projector relaxation value for every admitted parameter.",
+          "correspondence": "Lean implements each site Pauli action, the Rayleigh quotient supremum, and the weighted real moment supremum on all unordered pairs. The strict inequalities and quantifier order agree with the source.",
+          "definitions": "Eq. (C1) fixes the weighted singlet Hamiltonian. Definitions III.5 and III.11 specify the moment program and Proposition III.12 identifies the real and complex first-level values.",
+          "hypotheses": "Take every integer leaf count at least three and every real center-edge weight between the two strict endpoints stated in Appendix C.1.",
+          "reviewer": "site-review-qAATQvBVKS4B8Nzzg1m2Pja8AM3mZn6XISat_Y4AK-8",
+          "scope": "This is the strict intermediate-interval question in arXiv:2307.15688v3. Its scope excludes both endpoints, the adjacent intervals and higher NPA levels.",
+          "source_statement": "The final paragraph of the left column on page 33 explicitly leaves the strict intermediate interval open and reports numerical evidence of SDP failure."
+        },
+        "dependencies": "The formulation uses the Pauli singlet convention, Eq. (C1), Definitions III.5 and III.11, Proposition III.12 and the finite-dimensional Rayleigh variational characterization.",
+        "domains": "The vertex set has two named hubs and n leaves. The Hamiltonian acts on a finite complex qubit space, while the SDP uses a real symmetric PSD matrix indexed by the identity and every unordered pair.",
+        "evidence": {
+          "audit_sha256": "b44591d738217a32cf7987a964b14f2a4b55778b5c3dafb396db0fb3a4934051",
+          "owner_pull_request": 1,
+          "proposal_sha256": "92133b16a349916c87e55dc3db047ec3d1b2b8083e028fbdbb9f7c0377222ae2"
+        },
+        "nonvacuity": "For n at least three the interval has positive length and every crown graph has a nonempty computational basis. The matrix supported only on the identity entry is feasible in the SDP.",
+        "preparer": "site-publication-4d8180e63040f5483b772e5964065adf7db153d6",
+        "reviewer": "site-review-qAATQvBVKS4B8Nzzg1m2Pja8AM3mZn6XISat_Y4AK-8",
+        "source_sha256": "4f83408e9326ef7502d24cde29e2fd1b73e68bea988c2427057a85c8bafecba4",
+        "target_digest": "93479af506d80c9dc9d560675ea43d77fdd2f6afc17190f6a6b30b1af1d34e05"
+      },
       "source": {
         "authors": [
           "Jun Takahashi",
@@ -39,7 +63,7 @@
         "revision": "4d8180e63040f5483b772e5964065adf7db153d6",
         "sha256": "4f83408e9326ef7502d24cde29e2fd1b73e68bea988c2427057a85c8bafecba4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "93479af506d80c9dc9d560675ea43d77fdd2f6afc17190f6a6b30b1af1d34e05"
     }
   }
