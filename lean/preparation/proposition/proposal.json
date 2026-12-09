@@ -1,0 +1,122 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\geq 3$ be an integer. On the $n+2$ qubits labelled $a,b,1,\\ldots,n$",
+      "id": "vertices-and-domain",
+      "lean_fragment": "∀ n : ℕ, 3 ≤ n → ∀ x : ℝ, L n < x → x < U n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n\\geq 3$ be an integer. On the $n+2$ qubits labelled $a,b,1,\\ldots,n$, let $h_{ij}=\\frac14(I-X_iX_j-Y_iY_j-Z_iZ_j)$ be the singlet projector on qubits $i,j$, where $X,Y,Z$ are the Pauli matrices. Consider the weighted crown-graph Hamiltonian\n$$\nH=xh_{ab}+\\sum_{j=1}^{n}(h_{aj}+h_{bj}).\n$$",
+      "id": "singlet-and-hamiltonian",
+      "lean_fragment": "noncomputable def WeightedCrownGapTarget.crownH (n : ℕ) (x : ℝ) : (Matrix (Option (Option (Fin n)) → Fin 2) (Option (Option (Fin n)) → Fin 2) ℂ) :=\n  (x : ℂ) • singlet (a n) (b n) + ∑ i : Fin n, (singlet (a n) (leaf i) + singlet (b n) (leaf i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $V=\\{a,b,1,\\ldots,n\\}$ and let $E=\\{e\\subseteq V:|e|=2\\}$ consist of all unordered pairs of distinct vertices, including the zero-weight pairs. Set $w_{\\{a,b\\}}=x$, $w_{\\{a,j\\}}=w_{\\{b,j\\}}=1$ for $1\\leq j\\leq n$, and $w_{\\{i,j\\}}=0$ for distinct leaves.",
+      "id": "weights-on-all-pairs",
+      "lean_fragment": "noncomputable def WeightedCrownGapTarget.crownWeight (n : ℕ) (x : ℝ) (e : {s : Finset (Option (Option (Fin n))) // s.card = 2}) : ℝ :=\n  if a n ∈ e.val ∧ b n ∈ e.val then x\n  else if a n ∈ e.val ∨ b n ∈ e.val then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the real level-one moment formulation, $M$ is a real symmetric positive semidefinite matrix indexed by $\\{I\\}\\cup E$, constrained by $M_{I,I}=1$ and $M_{e,e}=M_{I,e}$ for every $e\\in E$.",
+      "id": "moment-normalization-and-idempotence",
+      "lean_fragment": "  M.IsSymm ∧ M.PosSemidef ∧ M none none = 1 ∧\n  (∀ e : {s : Finset (Option (Option (Fin n))) // s.card = 2}, M (some e) (some e) = M none (some e)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all $e,f\\in E$ sharing exactly one vertex, write $g=e\\mathbin{\\triangle} f$ for their symmetric difference. Impose\n$$\nM_{e,f}+M_{f,e}=\\frac{M_{I,e}+M_{I,f}-M_{I,g}}{2}.\n$$",
+      "id": "moment-overlap-and-commutation",
+      "lean_fragment": "  (∀ e f g : {s : Finset (Option (Option (Fin n))) // s.card = 2}, (e.val ∩ f.val).card = 1 → g.val = symmDiff e.val f.val →\n    M (some e) (some f) + M (some f) (some e) =\n      (M none (some e) + M none (some f) - M none (some g)) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\lambda_{\\max}(H)$ for its largest eigenvalue",
+      "id": "spectral-value",
+      "lean_fragment": "noncomputable def WeightedCrownGapTarget.lambdaMax {ι : Type*} [Fintype ι] (H : Matrix ι ι ℂ) : ℝ :=\n  sSup {r : ℝ | ∃ v : EuclideanSpace ℂ ι, v ≠ 0 ∧\n    r = (∑ i, star (v i) * (H.mulVec v) i).re / ‖v‖^2}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The value $\\mathrm{NPA}_1(\\mathrm{Proj})$ is the supremum of $\\sum_{e\\in E}w_e M_{I,e}$ over these matrices. Proposition III.12 identifies this real level-one value with the complex level-one projector SDP. Disjoint-pair commutation is automatic for a real symmetric moment matrix.",
+      "id": "relaxation-value",
+      "lean_fragment": "noncomputable def WeightedCrownGapTarget.objective {n : ℕ} (x : ℝ) (M : Matrix (Option ({s : Finset (Option (Option (Fin n))) // s.card = 2})) (Option ({s : Finset (Option (Option (Fin n))) // s.card = 2})) ℝ) : ℝ :=\n  ∑ e, crownWeight n x e * M none (some e)\n\nnoncomputable def WeightedCrownGapTarget.npa1Value (n : ℕ) (x : ℝ) : ℝ :=\n  sSup {r : ℝ | ∃ M : Matrix (Option ({s : Finset (Option (Option (Fin n))) // s.card = 2})) (Option ({s : Finset (Option (Option (Fin n))) // s.card = 2})) ℝ,\n    npa1Feasible M ∧ r = objective x M}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every real $x$ satisfying\n$$\n\\frac{(n+2)^2}{4(n+1)}<x<\\frac{n+2}{3},\n$$\none has\n$$\n\\lambda_{\\max}(H)<\\mathrm{NPA}_1(\\mathrm{Proj}).\n$$",
+      "id": "open-interval-and-strict-gap",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → ∀ x : ℝ, L n < x → x < U n →\n    lambdaMax (crownH n x) < npa1Value n x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4d8180e63040f5483b772e5964065adf7db153d6",
+  "reading": {
+    "en": {
+      "contribution": "This target formulates strict inexactness throughout the intermediate region in Appendix C.1 and makes the Hamiltonian and real SDP explicit.",
+      "credit": "Jun Takahashi, Chaithanya Rayudu, Cunlu Zhou, Robbie King, Kevin Thompson and Ojas Parekh posed the question in the cited preprint. TrureTuring supplies the subsequent formal proof.",
+      "motivation": "The weighted crown family isolates the loss of exactness of a first-level, symmetry-adapted relaxation as a single coupling varies.",
+      "statement": "Let $n\\geq 3$ be an integer. On the $n+2$ qubits labelled $a,b,1,\\ldots,n$, let $h_{ij}=\\frac14(I-X_iX_j-Y_iY_j-Z_iZ_j)$ be the singlet projector on qubits $i,j$, where $X,Y,Z$ are the Pauli matrices. Consider the weighted crown-graph Hamiltonian\n$$\nH=xh_{ab}+\\sum_{j=1}^{n}(h_{aj}+h_{bj}).\n$$\nWrite $\\lambda_{\\max}(H)$ for its largest eigenvalue and $\\mathrm{NPA}_1(\\mathrm{Proj})$ for the level-one projector relaxation of this weighted instance, defined below.\n\nProve that for every real $x$ satisfying\n$$\n\\frac{(n+2)^2}{4(n+1)}<x<\\frac{n+2}{3},\n$$\none has\n$$\n\\lambda_{\\max}(H)<\\mathrm{NPA}_1(\\mathrm{Proj}).\n$$",
+      "title": "Takahashi et al.’s open question on first-level SDP inexactness for weighted crown graphs"
+    },
+    "zh": {
+      "contribution": "冻结命题显式定义量子哈密顿量和实数矩松弛，并形式化附录 C.1 严格中间区间上的非精确性。",
+      "credit": "Jun Takahashi、Chaithanya Rayudu、Cunlu Zhou、Robbie King、Kevin Thompson 和 Ojas Parekh 在所引预印本中提出开放问题。TrureTuring 给出后续形式化证明。",
+      "motivation": "加权冠图只改变中心边权，因而可以定位对称性适配的一级半定规划在哪些参数上失去精确性。",
+      "statement": "设 $n\\geq 3$ 为整数，在标记为 $a,b,1,\\ldots,n$ 的 $n+2$ 个量子比特上，令 $h_{ij}=\\frac14(I-X_iX_j-Y_iY_j-Z_iZ_j)$ 为量子比特 $i,j$ 的单态投影算符，其中 $X,Y,Z$ 为泡利矩阵。考虑加权冠图的哈密顿量\n$$\nH=xh_{ab}+\\sum_{j=1}^{n}(h_{aj}+h_{bj}).\n$$\n记 $\\lambda_{\\max}(H)$ 为其最大特征值，$\\mathrm{NPA}_1(\\mathrm{Proj})$ 为下文定义的该加权实例的一级投影算符松弛值。\n\n证明对任意满足\n$$\n\\frac{(n+2)^2}{4(n+1)}<x<\\frac{n+2}{3}\n$$\n的实数 $x$，都有\n$$\n\\lambda_{\\max}(H)<\\mathrm{NPA}_1(\\mathrm{Proj}).\n$$",
+      "title": "Takahashi 等人的加权冠图一级半定规划非精确性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-221350-130B-TakahashiWeightedCrownNPA1Gap",
+  "review_scope": {
+    "boundary_cases": "The source proves exactness at the lower endpoint and proves a gap on the adjacent open interval starting above the upper endpoint. The two strict premises select the intermediate interval.",
+    "correspondence": {
+      "conclusion": "The largest eigenvalue of the weighted Hamiltonian is strictly less than the first-level projector relaxation value for every admitted parameter.",
+      "correspondence": "Lean implements each site Pauli action, the Rayleigh quotient supremum, and the weighted real moment supremum on all unordered pairs. The strict inequalities and quantifier order agree with the source.",
+      "definitions": "Eq. (C1) fixes the weighted singlet Hamiltonian. Definitions III.5 and III.11 specify the moment program and Proposition III.12 identifies the real and complex first-level values.",
+      "hypotheses": "Take every integer leaf count at least three and every real center-edge weight between the two strict endpoints stated in Appendix C.1.",
+      "reviewer": "site-review-qAATQvBVKS4B8Nzzg1m2Pja8AM3mZn6XISat_Y4AK-8",
+      "scope": "This is the strict intermediate-interval question in arXiv:2307.15688v3. Its scope excludes both endpoints, the adjacent intervals and higher NPA levels.",
+      "source_statement": "The final paragraph of the left column on page 33 explicitly leaves the strict intermediate interval open and reports numerical evidence of SDP failure."
+    },
+    "dependencies": "The formulation uses the Pauli singlet convention, Eq. (C1), Definitions III.5 and III.11, Proposition III.12 and the finite-dimensional Rayleigh variational characterization.",
+    "domains": "The vertex set has two named hubs and n leaves. The Hamiltonian acts on a finite complex qubit space, while the SDP uses a real symmetric PSD matrix indexed by the identity and every unordered pair.",
+    "nonvacuity": "For n at least three the interval has positive length and every crown graph has a nonempty computational basis. The matrix supported only on the identity entry is feasible in the SDP.",
+    "preparer": "site-publication-4d8180e63040f5483b772e5964065adf7db153d6",
+    "reviewer": "site-review-qAATQvBVKS4B8Nzzg1m2Pja8AM3mZn6XISat_Y4AK-8",
+    "source_sha256": "4f83408e9326ef7502d24cde29e2fd1b73e68bea988c2427057a85c8bafecba4",
+    "target_digest": "93479af506d80c9dc9d560675ea43d77fdd2f6afc17190f6a6b30b1af1d34e05"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jun Takahashi",
+      "Chaithanya Rayudu",
+      "Cunlu Zhou",
+      "Robbie King",
+      "Kevin Thompson",
+      "Ojas Parekh"
+    ],
+    "locator": "Appendix C.1, p. 33, Eq. (C1) and the final paragraph of the left column, immediately before p. 34. See also Eq. (C2), §IV B 1, pp. 14–15, Definition III.5 (pp. 6–7), Definition III.11 and Proposition III.12 (p. 9).",
+    "path": "README.md",
+    "prior_credit": "The six paper authors prove exactness below the lower boundary (including equality) and for x at least n, and strict inexactness in the neighboring open interval from (n+2)/3 to n. Appendix C.1 explicitly leaves the strict intermediate interval open. The fixed TrureTuring declaration D5.S3.Quantum.Optimization.WeightedCrownFirstLevelGap.result proves the strict inexactness throughout that interval using the literal singlet Hamiltonian and real level-one moment SDP.",
+    "revision": "4d8180e63040f5483b772e5964065adf7db153d6",
+    "sha256": "4f83408e9326ef7502d24cde29e2fd1b73e68bea988c2427057a85c8bafecba4"
+  },
+  "source_digest": "4f83408e9326ef7502d24cde29e2fd1b73e68bea988c2427057a85c8bafecba4",
+  "sources": {
+    "README.md": {
+      "sha256": "4f83408e9326ef7502d24cde29e2fd1b73e68bea988c2427057a85c8bafecba4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix MatrixOrder ComplexOrder Matrix.Norms.L2Operator\n\n/-- The matrix algebra of a two-dimensional complex Hilbert space. -/\nabbrev WeightedCrownGapTarget.QubitMatrix := Matrix (Fin 2) (Fin 2) ℂ\n\n/-- The Pauli `X` matrix. -/\ndef WeightedCrownGapTarget.qubitX : WeightedCrownGapTarget.QubitMatrix := !![0, 1; 1, 0]\n\n/-- The Pauli `Z` matrix. -/\ndef WeightedCrownGapTarget.qubitZ : WeightedCrownGapTarget.QubitMatrix := !![1, 0; 0, -1]\n\nopen WeightedCrownGapTarget\n\n/-- Use the same classical decidability instance as the fixed upstream definitions. -/\nnoncomputable local instance weightedCrownGapDecidable (p : Prop) : Decidable p :=\n  Classical.propDecidable p\n\n/-- Vertices are the two hubs and the n leaves. -/\nnoncomputable def WeightedCrownGapTarget.a (n : ℕ) : (Option (Option (Fin n))) := none\n\nnoncomputable def WeightedCrownGapTarget.b (n : ℕ) : (Option (Option (Fin n))) := some none\n\nnoncomputable def WeightedCrownGapTarget.leaf {n : ℕ} (i : Fin n) : (Option (Option (Fin n))) := some (some i)\n\nnoncomputable def WeightedCrownGapTarget.site {n : ℕ} (i : (Option (Option (Fin n)))) (A : Matrix (Fin 2) (Fin 2) ℂ) : (Matrix (Option (Option (Fin n)) → Fin 2) (Option (Option (Fin n)) → Fin 2) ℂ) :=\n  fun s t => ∏ k, if k = i then A (s k) (t k) else if s k = t k then 1 else 0\n\nnoncomputable def WeightedCrownGapTarget.singlet {n : ℕ} (i j : (Option (Option (Fin n)))) : (Matrix (Option (Option (Fin n)) → Fin 2) (Option (Option (Fin n)) → Fin 2) ℂ) :=\n  (1 / 4 : ℂ) • (1 - site i qubitX * site j qubitX - site i (Complex.I • (qubitX * qubitZ)) * site j (Complex.I • (qubitX * qubitZ)) - site i qubitZ * site j qubitZ)\n\n/-- The weighted Hamiltonian in equation (C1). -/\nnoncomputable def WeightedCrownGapTarget.crownH (n : ℕ) (x : ℝ) : (Matrix (Option (Option (Fin n)) → Fin 2) (Option (Option (Fin n)) → Fin 2) ℂ) :=\n  (x : ℂ) • singlet (a n) (b n) + ∑ i : Fin n, (singlet (a n) (leaf i) + singlet (b n) (leaf i))\n\nnoncomputable def WeightedCrownGapTarget.lambdaMax {ι : Type*} [Fintype ι] (H : Matrix ι ι ℂ) : ℝ :=\n  sSup {r : ℝ | ∃ v : EuclideanSpace ℂ ι, v ≠ 0 ∧\n    r = (∑ i, star (v i) * (H.mulVec v) i).re / ‖v‖^2}\n\n/-- The two boundaries of the strict interval and the weights on all unordered pairs. -/\nnoncomputable def WeightedCrownGapTarget.L (n : ℕ) : ℝ := ((n : ℝ) + 2)^2 / (4 * ((n : ℝ) + 1))\n\nnoncomputable def WeightedCrownGapTarget.U (n : ℕ) : ℝ := ((n : ℝ) + 2) / 3\n\n\nnoncomputable def WeightedCrownGapTarget.crownWeight (n : ℕ) (x : ℝ) (e : {s : Finset (Option (Option (Fin n))) // s.card = 2}) : ℝ :=\n  if a n ∈ e.val ∧ b n ∈ e.val then x\n  else if a n ∈ e.val ∨ b n ∈ e.val then 1 else 0\n\n/-- Real level-one projector moment constraints from equations (26)-(30). -/\nnoncomputable def WeightedCrownGapTarget.npa1Feasible {n : ℕ} (M : Matrix (Option ({s : Finset (Option (Option (Fin n))) // s.card = 2})) (Option ({s : Finset (Option (Option (Fin n))) // s.card = 2})) ℝ) : Prop :=\n  M.IsSymm ∧ M.PosSemidef ∧ M none none = 1 ∧\n  (∀ e : {s : Finset (Option (Option (Fin n))) // s.card = 2}, M (some e) (some e) = M none (some e)) ∧\n  (∀ e f g : {s : Finset (Option (Option (Fin n))) // s.card = 2}, (e.val ∩ f.val).card = 1 → g.val = symmDiff e.val f.val →\n    M (some e) (some f) + M (some f) (some e) =\n      (M none (some e) + M none (some f) - M none (some g)) / 2)\n\n\nnoncomputable def WeightedCrownGapTarget.objective {n : ℕ} (x : ℝ) (M : Matrix (Option ({s : Finset (Option (Option (Fin n))) // s.card = 2})) (Option ({s : Finset (Option (Option (Fin n))) // s.card = 2})) ℝ) : ℝ :=\n  ∑ e, crownWeight n x e * M none (some e)\n\nnoncomputable def WeightedCrownGapTarget.npa1Value (n : ℕ) (x : ℝ) : ℝ :=\n  sSup {r : ℝ | ∃ M : Matrix (Option ({s : Finset (Option (Option (Fin n))) // s.card = 2})) (Option ({s : Finset (Option (Option (Fin n))) // s.card = 2})) ℝ,\n    npa1Feasible M ∧ r = objective x M}\n\n/-- Appendix C.1 of arXiv:2307.15688v3, p. 33, strict intermediate region. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → ∀ x : ℝ, L n < x → x < U n →\n    lambdaMax (crownH n x) < npa1Value n x\n",
+    "state": "preparing",
+    "target_digest": "93479af506d80c9dc9d560675ea43d77fdd2f6afc17190f6a6b30b1af1d34e05"
+  },
+  "target_id": "proposition"
+}
