@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The minimum admitted size is three leaves. The finite labels 1 through n correspond to the zero-based Fin n labels.",
+      "clause": "vertices-and-domain",
+      "conclusion": "The same strict comparison of the quantum and SDP values applies at every allowed size and weight.",
+      "definitions": "The nested option vertex type gives distinct hubs none and some none plus one some (some i) for every element i of Fin n.",
+      "dependencies": "The finite vertex type, hub and leaf definitions and the quantified target are explicit in the frozen Lean file.",
+      "hypotheses": "Appendix C.1 assumes at least three leaves. The strict lower and upper inequalities restrict the real center weight.",
+      "nonvacuity": "For n at least three the difference of the bounds is (n+2)(n−2)/(12(n+1)), which is positive.",
+      "quantifiers": "Every integer leaf count at least three is represented by a natural number at least three. The center weight ranges over the real numbers.",
+      "scope_and_credit": "The six authors specify the vertex count and n bound immediately following Eq. (C1) on page 33.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the smallest admitted size the Hamiltonian acts on five qubits and contains six spoke terms plus the center term.",
+      "clause": "singlet-and-hamiltonian",
+      "conclusion": "The frozen Hamiltonian uses one center term of weight x and two unit-weight spokes for every leaf, as in Eq. (C1).",
+      "definitions": "The site matrix inserts a two-by-two Pauli operator at one qubit and identity elsewhere. The Lean expression iXZ has the standard entries for Y.",
+      "dependencies": "The comparison uses the Pauli matrices on page 4, the QMaxCut Hamiltonian on page 2 and the frozen site and singlet definitions.",
+      "hypotheses": "Each Hamiltonian term acts on two distinct sites, so the stated Pauli expression gives the usual singlet projector.",
+      "nonvacuity": "The two hubs and every leaf are distinguished in the finite type, so the required distinct pairs and tensor-product basis exist.",
+      "quantifiers": "The formula applies to each admitted size and weight, with the spoke sum over every leaf and the Pauli terms at the indicated sites.",
+      "scope_and_credit": "Eq. (C1) and the paper’s singlet convention determine the weights and normalization used in the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero-weight leaf pairs remain available as moment indices, including as the symmetric difference of two spokes.",
+      "clause": "weights-on-all-pairs",
+      "conclusion": "The objective counts each center or spoke pair once and assigns zero weight to every unordered leaf pair.",
+      "definitions": "A two-element Finset models a pair. Membership of both hubs selects x, membership of one selects one, and membership of neither selects zero.",
+      "dependencies": "The weights follow Eq. (C1) with the pair convention of Definition III.5 and the leaf-pair rows discussed at Eq. (C9).",
+      "hypotheses": "The source defines QMaxCut with nonnegative pair weights. The positive lower bound implies the center weight is positive.",
+      "nonvacuity": "For n at least three all three weight categories occur, and the weighting function is defined on every pair.",
+      "quantifiers": "The weight cases apply to every unordered two-element subset of the vertex set and cover both choices of hub.",
+      "scope_and_credit": "The crown graph and all-pair indexing come from the Hamiltonian and real moment program in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every zero-weight pair is subject to idempotence. The two-by-two principal minors with I bound each first moment between zero and one.",
+      "clause": "moment-normalization-and-idempotence",
+      "conclusion": "The frozen conjunction imposes these matrix constraints at the identity and all first-level projector indices.",
+      "definitions": "The option index none represents I and some e represents the pair e. The real matrix is symmetric and positive semidefinite.",
+      "dependencies": "The source gives these conditions in Definition III.5 equations (26), (29) and (30) and Definition III.11 equations (57) through (60).",
+      "hypotheses": "Normalization fixes M at the identity diagonal to one. Every projector satisfies the diagonal-to-identity-row equality.",
+      "nonvacuity": "The diagonal matrix supported with value one at the identity index satisfies normalization, symmetry, PSD and all projector constraints.",
+      "quantifiers": "The moment matrix uses the same finite index type for both dimensions, and idempotence is imposed for every two-element vertex pair.",
+      "scope_and_credit": "The paper supplies the normalization and projection constraints. Lean expresses them as real moment matrix equations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal pairs use idempotence, disjoint pairs use symmetry, and the remaining case shares exactly one vertex.",
+      "clause": "moment-overlap-and-commutation",
+      "conclusion": "The two ordered product entries sum to one half of the first moments of e and f with the first moment of g subtracted inside the numerator.",
+      "definitions": "Finset intersection detects one shared site and symmDiff returns the two unshared sites that index the third first moment.",
+      "dependencies": "The ordered terms and factor one half come from Definition III.5 equations (27) and (28) and the real matrix formulation of Definition III.11.",
+      "hypotheses": "The overlap constraint requires a one-vertex intersection. Real symmetry supplies the commutation equation for disjoint pairs.",
+      "nonvacuity": "Two distinct spokes from the same hub meet in one vertex, so the overlap requirement applies at every admitted size.",
+      "quantifiers": "For every e and f sharing exactly one vertex, the equation is imposed with g the unique pair given by their symmetric difference.",
+      "scope_and_credit": "These moment identities are the paper’s projector algebra specialized to degree two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator is positive for every nonzero vector. The maximum eigenvalue convention is the one in Eqs. (21) and (C2).",
+      "clause": "spectral-value",
+      "conclusion": "The real Rayleigh quotient supremum equals the largest eigenvalue by the finite-dimensional variational characterization.",
+      "definitions": "The real numerator is the inner product of the vector with its image under H, and the denominator is the squared Euclidean norm.",
+      "dependencies": "The identification uses Hermiticity of crownH and the Rayleigh variational characterization for finite Hermitian matrices.",
+      "hypotheses": "Each Pauli singlet term is Hermitian with a real coefficient, so the weighted sum is Hermitian.",
+      "nonvacuity": "The basis is finite and nonempty, and the Rayleigh quotient is bounded and attains its supremum on a top eigenvector.",
+      "quantifiers": "For each admitted Hamiltonian the Rayleigh quotient ranges over every nonzero complex vector in the finite computational basis.",
+      "scope_and_credit": "The maximum eigenvalue is the quantum objective in the paper. The frozen target represents it by a variational expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero pair weights contribute zero to the sum and leave the corresponding entries available in the feasibility conditions.",
+      "clause": "relaxation-value",
+      "conclusion": "Proposition III.12 identifies the real first-level value with the complex projector relaxation value in the question.",
+      "definitions": "The objective sums each pair weight times the corresponding identity-row entry. The SDP value is the supremum of that weighted sum.",
+      "dependencies": "Definitions III.5 and III.11 give the objective and constraints. Proposition III.12 supplies equality of the real and complex values.",
+      "hypotheses": "The feasible set requires real symmetry, positive semidefiniteness, normalization, idempotence and the overlap constraints.",
+      "nonvacuity": "The identity-supported matrix is feasible. Each first moment is in [0,1], so the finite weighted objective is bounded.",
+      "quantifiers": "For each n and x the supremum ranges over every real matrix satisfying the first-level moment constraints.",
+      "scope_and_credit": "The cited equivalence applies at level one of the projector formulation and is due to the six paper authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are excluded. Appendix C.1 records exactness through L and proves strict inexactness for U < x < n.",
+      "clause": "open-interval-and-strict-gap",
+      "conclusion": "The largest Hamiltonian eigenvalue is strictly below the first-level projector relaxation throughout the intermediate interval.",
+      "definitions": "Lean L and U are respectively (n+2) squared divided by 4(n+1) and (n+2) divided by three.",
+      "dependencies": "The strict comparison uses the frozen Hamiltonian and moment SDP with the real-to-complex equivalence in Proposition III.12.",
+      "hypotheses": "Both inequalities bounding x are strict premises. The positive lower bound also ensures a positive center weight.",
+      "nonvacuity": "The upper bound exceeds the lower bound for every admitted n, so the midpoint is inside the interval.",
+      "quantifiers": "The target quantifies over every natural n at least three and every real x in the strict interval specified on page 33.",
+      "scope_and_credit": "Appendix C.1 leaves the intermediate interval open and reports numerics suggesting inexactness. The fixed TrureTuring declaration proves the claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "92133b16a349916c87e55dc3db047ec3d1b2b8083e028fbdbb9f7c0377222ae2",
+  "repository": "lean4human/L4H-20261209-221350-130B-TakahashiWeightedCrownNPA1Gap",
+  "reviewer_operation": "site-review-qAATQvBVKS4B8Nzzg1m2Pja8AM3mZn6XISat_Y4AK-8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Appendix C.1 on page 33 specifies the Hamiltonian, the size bound, exact neighboring ranges and the explicitly open strict intermediate interval. The inequality direction matches the reported failure, defined on the same page as an SDP value strictly larger than the extremal eigenvalue. The frozen manuscript and Target cover the Pauli normalization, full pair indexing, weights, spectral and SDP objectives and every first-level constraint from Definitions III.5 and III.11 and Proposition III.12. Both decoded bilingual presentations preserve these obligations. The authors posed the question and the fixed TrureTuring declaration proves the strict-interior claim.",
+  "source_digest": "4f83408e9326ef7502d24cde29e2fd1b73e68bea988c2427057a85c8bafecba4",
+  "target_id": "proposition"
+}
